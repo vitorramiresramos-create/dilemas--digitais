@@ -1,0 +1,674 @@
+
+.-<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dilemas Digitais</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #eef3f8;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #183C63;
+        }
+
+        header {
+            background: linear-gradient(135deg, #183C63, #27679e);
+            color: white;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto 30px auto;
+            padding: 35px 20px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        header button {
+            background-color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        header button:hover {
+            transform: scale(1.05);
+        }
+
+        .introducao {
+            max-width: 900px;
+            margin: 0 auto 30px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .introducao h2 {
+            margin-bottom: 15px;
+            color: #183C63;
+        }
+
+        .introducao p {
+            line-height: 1.6;
+            color: #444;
+        }
+
+        main {
+            background-color: #d4adcf;
+            padding: 30px 0;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        main h2 {
+            color: #183C63;
+        }
+
+        article {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 900px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: 0.3s;
+        }
+
+        article:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .conteudo {
+            width: 70%;
+        }
+
+        .conteudo h2 {
+            margin-bottom: 10px;
+        }
+
+        .artigo-autor {
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .problema {
+            color: #444;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .solucao {
+            background-color: #e5f7ed;
+            border-left: 5px solid #27ae60;
+            padding: 15px;
+            border-radius: 8px;
+            color: #245b3b;
+            line-height: 1.5;
+        }
+
+        .solucao strong {
+            color: #188a49;
+        }
+
+        .imagem {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-left: 20px;
+        }
+
+        .botoes {
+            margin-top: 15px;
+        }
+
+        .botoes button {
+            border: none;
+            background-color: #eef3f8;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            margin-right: 5px;
+            font-size: 15px;
+        }
+
+        .botoes button:hover {
+            background-color: #d5e3f0;
+        }
+
+        .reflexao {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: #183C63;
+            color: white;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .reflexao h2 {
+            margin-bottom: 15px;
+        }
+
+        .reflexao p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .reflexao button {
+            background-color: #d4adcf;
+            color: #183C63;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .reflexao button:hover {
+            background-color: white;
+        }
+
+        #mensagem {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #183C63;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Responsividade para celulares */
+        @media (max-width: 700px) {
+
+            header h1 {
+                font-size: 30px;
+            }
+
+            article {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .conteudo {
+                width: 100%;
+            }
+
+            .imagem {
+                margin: 20px 0 0 0;
+                width: 130px;
+                height: 130px;
+            }
+
+            .solucao {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <h1>🌐 Dilemas Digitais</h1>
+
+        <p>
+            Tecnologia, desafios e soluções para uma vida digital mais consciente
+        </p>
+
+        <button>
+            ❤️ <span>0</span>
+        </button>
+
+        <button>
+            👍 <span>0</span>
+        </button>
+
+    </header>
+
+
+    <section class="introducao">
+
+        <h2>📱 Tecnologia: solução ou problema?</h2>
+
+        <p>
+            A tecnologia faz parte da nossa rotina. Usamos celulares, redes sociais,
+            inteligência artificial e diversos serviços digitais todos os dias.
+            Porém, junto com os benefícios surgem alguns dilemas.
+            Neste site vamos conhecer alguns desses problemas e apresentar
+            possíveis soluções para tornar o uso da tecnologia mais seguro,
+            saudável e responsável.
+        </p>
+
+    </section>
+
+
+    <main>
+
+        <h2>Principais Dilemas Digitais</h2>
+
+
+        <!-- DILEMA 1 -->
+
+        <article>
+
+            <div class="conteudo">
+
+                <h2>🔒 Privacidade e exposição de dados</h2>
+
+                <p class="artigo-autor">
+                    Por: Alexandra
+                </p>
+
+                <p class="problema">
+                    Muitas pessoas compartilham informações pessoais na internet
+                    sem perceber os riscos. Fotos, localização, telefone,
+                    senhas e outros dados podem ser utilizados de maneira
+                    inadequada.
+                </p>
+
+                <div class="solucao">
+
+                    <strong>💡 Proposta de solução:</strong>
+
+                    <p>
+                        Utilizar senhas fortes e diferentes, ativar a autenticação
+                        em dois fatores, evitar compartilhar informações pessoais
+                        e verificar as configurações de privacidade das redes sociais.
+                    </p>
+
+                </div>
+
+                <div class="botoes">
+
+                    <button>
+                        ❤️ <span>0</span>
+                    </button>
+
+                    <button>
+                        👎 <span>0</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <div class="imagem"
+                    style="background-color:#d4adcf; display:flex; align-items:center; justify-content:center; font-size:60px;">
+                    🔒
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- DILEMA 2 -->
+
+        <article>
+
+            <div class="conteudo">
+
+                <h2>📰 Fake News e desinformação</h2>
+
+                <p class="artigo-autor">
+                    Por: Alexandra
+                </p>
+
+                <p class="problema">
+                    Notícias falsas podem se espalhar rapidamente pelas redes
+                    sociais. Muitas vezes compartilhamos uma informação sem
+                    verificar se ela realmente é verdadeira.
+                </p>
+
+                <div class="solucao">
+
+                    <strong>💡 Proposta de solução:</strong>
+
+                    <p>
+                        Antes de compartilhar uma notícia, verificar a fonte,
+                        procurar a mesma informação em sites confiáveis,
+                        conferir a data da publicação e desconfiar de títulos
+                        exagerados ou sensacionalistas.
+                    </p>
+
+                </div>
+
+                <div class="botoes">
+
+                    <button>
+                        ❤️ <span>0</span>
+                    </button>
+
+                    <button>
+                        👎 <span>0</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <div class="imagem"
+                    style="background-color:#d4adcf; display:flex; align-items:center; justify-content:center; font-size:60px;">
+                    📰
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- DILEMA 3 -->
+
+        <article>
+
+            <div class="conteudo">
+
+                <h2>🤖 Inteligência Artificial</h2>
+
+                <p class="artigo-autor">
+                    Por: Alexandra
+                </p>
+
+                <p class="problema">
+                    A inteligência artificial pode ajudar nos estudos, no trabalho
+                    e em diversas tarefas. Entretanto, seu uso exagerado pode
+                    diminuir o pensamento crítico e incentivar a dependência
+                    de respostas automáticas.
+                </p>
+
+                <div class="solucao">
+
+                    <strong>💡 Proposta de solução:</strong>
+
+                    <p>
+                        Utilizar a IA como ferramenta de apoio, mas sempre analisar
+                        as respostas, pesquisar outras fontes e desenvolver
+                        o próprio conhecimento. A tecnologia deve auxiliar,
+                        e não substituir completamente o pensamento humano.
+                    </p>
+
+                </div>
+
+                <div class="botoes">
+
+                    <button>
+                        ❤️ <span>0</span>
+                    </button>
+
+                    <button>
+                        👎 <span>0</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <div class="imagem"
+                    style="background-color:#d4adcf; display:flex; align-items:center; justify-content:center; font-size:60px;">
+                    🤖
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- DILEMA 4 -->
+
+        <article>
+
+            <div class="conteudo">
+
+                <h2>📵 Uso excessivo das redes sociais</h2>
+
+                <p class="artigo-autor">
+                    Por: Alexandra
+                </p>
+
+                <p class="problema">
+                    Passar muitas horas no celular pode prejudicar a concentração,
+                    o sono, os estudos e até mesmo a convivência com outras pessoas.
+                    As notificações também podem dificultar momentos de descanso.
+                </p>
+
+                <div class="solucao">
+
+                    <strong>💡 Proposta de solução:</strong>
+
+                    <p>
+                        Definir horários para utilizar as redes sociais,
+                        desativar notificações desnecessárias, fazer pausas
+                        durante o dia e reservar momentos sem celular para
+                        estudar, descansar e conversar com outras pessoas.
+                    </p>
+
+                </div>
+
+                <div class="botoes">
+
+                    <button>
+                        ❤️ <span>0</span>
+                    </button>
+
+                    <button>
+                        👎 <span>0</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <div class="imagem"
+                    style="background-color:#d4adcf; display:flex; align-items:center; justify-content:center; font-size:60px;">
+                    📵
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- DILEMA 5 -->
+
+        <article>
+
+            <div class="conteudo">
+
+                <h2>💬 Cyberbullying</h2>
+
+                <p class="artigo-autor">
+                    Por: Alexandra
+                </p>
+
+                <p class="problema">
+                    O cyberbullying acontece quando uma pessoa é humilhada,
+                    ameaçada ou ofendida por meio de redes sociais,
+                    aplicativos de mensagens, jogos ou outras plataformas digitais.
+                </p>
+
+                <div class="solucao">
+
+                    <strong>💡 Proposta de solução:</strong>
+
+                    <p>
+                        Não participar ou compartilhar mensagens ofensivas,
+                        bloquear e denunciar os responsáveis e procurar
+                        ajuda de familiares, professores ou outras pessoas
+                        de confiança.
+                    </p>
+
+                </div>
+
+                <div class="botoes">
+
+                    <button>
+                        ❤️ <span>0</span>
+                    </button>
+
+                    <button>
+                        👎 <span>0</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div>
+
+                <div class="imagem"
+                    style="background-color:#d4adcf; display:flex; align-items:center; justify-content:center; font-size:60px;">
+                    💬
+                </div>
+
+            </div>
+
+        </article>
+
+    </main>
+
+
+    <!-- SEÇÃO DE REFLEXÃO -->
+
+    <section class="reflexao">
+
+        <h2>🤔 Vamos refletir?</h2>
+
+        <p>
+            A tecnologia não precisa ser nossa inimiga.
+            O principal desafio é aprender a utilizá-la de maneira
+            consciente, equilibrada e responsável.
+        </p>
+
+        <button onclick="mostrarMensagem()">
+            Ver uma dica
+        </button>
+
+        <p id="mensagem"></p>
+
+    </section>
+
+
+    <footer>
+
+        <p>
+            © 2026 Dilemas Digitais | Desenvolvido por Alexandra
+        </p>
+
+        <p>
+            Tecnologia com consciência transforma o futuro. 💙
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        // Sistema de curtidas e dislikes
+
+        const botoes = document.querySelectorAll(".botoes button");
+
+        botoes.forEach(function (botao) {
+
+            let curtiu = false;
+
+            botao.addEventListener("click", function () {
+
+                let texto = botao.querySelector("span");
+
+                if (curtiu === false) {
+
+                    texto.textContent =
+                        Number(texto.textContent) + 1;
+
+                    curtiu = true;
+
+                } else {
+
+                    texto.textContent =
+                        Number(texto.textContent) - 1;
+
+                    curtiu = false;
+
+                }
+
+            });
+
+        });
+
+
+        // Sistema de dicas
+
+        function mostrarMensagem() {
+
+            const mensagens = [
+
+                "💡 Pense antes de compartilhar qualquer informação na internet.",
+
+                "🔒 Proteja seus dados pessoais e utilize senhas fortes.",
+
+                "📰 Sempre verifique uma notícia antes de compartilhá-la.",
+
+                "📵 Faça pausas e estabeleça limites para o uso das redes sociais.",
+
+                "🤖 Use a inteligência artificial como ferramenta de apoio, não como substituta do pensamento crítico.",
+
+                "💬 Na internet, trate as pessoas com o mesmo respeito que você teria pessoalmente."
+
+            ];
+
+            const numero =
+                Math.floor(Math.random() * mensagens.length);
+
+            document.getElementById("mensagem").textContent =
+                mensagens[numero];
+
+        }
+
+    </script>
+
+</body>
+
+</html>
